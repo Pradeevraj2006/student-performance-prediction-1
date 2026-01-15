@@ -1,0 +1,11 @@
+study_hours,attendance,previous_marks,assignments,result,confidence,grade
+5,2,8,6,FAIL,60,F
+8,70,80,4,PASS,90,A
+5,2,8,5,FAIL,60,F
+5,2,8,9,FAIL,60,F
+5,2,88,2,Average,60%,B
+5,8,5,2,Poor,40%,C
+6,8,2,5,FAIL,60,F
+5,7,2,5,FAIL,60,F
+7,5,8,5,FAIL,60,F
+1,5,8,6,FAIL,60,F

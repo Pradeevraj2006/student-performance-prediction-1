@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Student Performance Predictor</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="card">
+        <h1>🎓 Student Performance Predictor</h1>
+        <p class="subtitle">AI-based academic performance analysis system</p>
+
+        <!-- FORM -->
+        <form method="POST">
+          <div class="input-group">
+            <label>Study Hours (per day)</label>
+            <input type="number" name="study_hours" required />
+          </div>
+
+          <div class="input-group">
+            <label>Attendance (%)</label>
+            <input type="number" name="attendance" required />
+          </div>
+
+          <div class="input-group">
+            <label>Previous Marks</label>
+            <input type="number" name="previous_marks" required />
+          </div>
+
+          <div class="input-group">
+            <label>Assignments Completed</label>
+            <input type="number" name="assignments" required />
+          </div>
+
+          <button class="btn-primary">Predict Performance</button>
+        </form>
+
+        <!-- RESULT -->
+        {% if prediction %}
+        <div class="result-box">
+          <h3>📊 Prediction Result</h3>
+
+          <p>
+            <strong>Status:</strong>
+            <span
+              class="{{ 'pass' if prediction.result == 'PASS' else 'fail' }}"
+            >
+              {{ prediction.result }}
+            </span>
+          </p>
+
+          <p><strong>Confidence:</strong> {{ prediction.confidence }}%</p>
+          <p><strong>Grade:</strong> {{ prediction.grade }}</p>
+
+          <!-- ✅ NEW: Motivation Message -->
+          <p style="margin-top: 10px; font-weight: 600; color: #2e7d32">
+            💡 {{ prediction.motivation }}
+          </p>
+
+          <!-- ✅ NEW: Study Guidance (only for low grades, but safe for all) -->
+          <p style="margin-top: 6px; font-size: 14px; color: #333">
+            📘 {{ prediction.guidance }}
+          </p>
+        </div>
+        {% endif %}
+
+        <!-- HISTORY -->
+        {% if history %}
+        <h2 class="history-title">📜 Prediction History</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Study</th>
+                <th>Attendance</th>
+                <th>Marks</th>
+                <th>Assign</th>
+                <th>Result</th>
+                <th>Conf</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in history %}
+              <tr>
+                <td>{{ row.study_hours }}</td>
+                <td>{{ row.attendance }}%</td>
+                <td>{{ row.previous_marks }}</td>
+                <td>{{ row.assignments }}</td>
+                <td class="{{ 'pass' if row.result == 'PASS' else 'fail' }}">
+                  {{ row.result }}
+                </td>
+                <td>{{ row.confidence }}%</td>
+                <td>{{ row.grade }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <form action="/reset" method="POST">
+          <button class="btn-danger">🔄 Reset Prediction History</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
